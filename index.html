@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CabangKu - Pembukuan Multi Cabang</title>
+<meta name="theme-color" content="#2563eb">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:90px}
+.header{background:#2563eb;color:#fff;padding:20px 16px 24px;border-radius:0 0 24px 24px}
+.header h1{margin:0;font-size:22px}
+.header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.card{background:#fff;margin:12px 16px 0;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.big{font-size:28px;font-weight:800;margin:6px 0 0}
+.green{color:#059669}.red{color:#dc2626}.blue{color:#2563eb}
+.row{display:flex;gap:10px}
+.mini{flex:1;background:#fff;padding:12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);text-align:center}
+.mini b{display:block;font-size:16px;margin-top:4px}
+.mini span{font-size:11px;color:#64748b}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-top:8px;font-size:15px;background:#f8fafc}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;margin-top:12px}
+button.secondary{background:#f1f5f9;color:#0f172a}
+button.danger{background:#fee2e2;color:#dc2626}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.item:last-child{border:none}
+.item small{color:#64748b;display:block}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:700}
+.badge-in{background:#dcfce7;color:#166534}
+.badge-out{background:#fee2e2;color:#991b1b}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.tabs button{background:none;color:#64748b;margin:0;padding:8px;font-size:12px}
+.tabs button.active{color:#2563eb}
+.hidden{display:none!important}
+.login{max-width:420px;margin:60px auto;padding:20px}
+.logo{font-size:48px;text-align:center}
+.center{text-align:center}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.chip{padding:6px 12px;border-radius:20px;background:#e0e7ff;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="page-login" class="login">
+  <div class="logo">💰</div>
+  <h1 class="center" style="font-size:28px;margin:10px 0 0">CabangKu</h1>
+  <p class="center" style="color:#64748b;margin:6px 0 20px">Pembukuan Multi Cabang dalam 1 Sistem</p>
+  <div class="card" style="margin:0">
+    <b>Login Demo</b>
+    <p style="font-size:13px;color:#64748b">Pilih akun untuk mencoba:</p>
+    <button onclick="login('OWNER')">Masuk sebagai OWNER<br><small style="font-weight:400">Bisa lihat semua cabang</small></button>
+    <button class="secondary" onclick="login('JOGJA')">Masuk sebagai ADMIN JOGJA</button>
+    <button class="secondary" onclick="login('JAKARTA')">Masuk sebagai ADMIN JAKARTA</button>
+    <p style="font-size:12px;color:#94a3b8;text-align:center;margin-top:14px">Demo • Data tersimpan di HP • Tanpa server</p>
+  </div>
+  <p class="center" style="font-size:12px;color:#64748b;margin-top:16px">Untuk versi jualan, ganti login ini dengan sistem username + password + masa aktif.</p>
+</div>
+
+<!-- APP -->
+<div id="page-app" class="hidden">
+  <div class="header">
+    <div class="flex-between"><h1 id="hello">Halo, Owner</h1><span class="chip" id="roleChip">OWNER</span></div>
+    <p id="dateNow"></p>
+    <p style="font-size:12px;opacity:.8;margin-top:10px">TOTAL LABA BERSIH</p>
+    <div class="big" id="totalLaba">Rp 0</div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin:12px 16px 0">
+    <div class="mini"><span>OMZET</span><b class="green" id="totalMasuk">Rp 0</b></div>
+    <div class="mini"><span>PENGELUARAN</span><b class="red" id="totalKeluar">Rp 0</b></div>
+    <div class="mini"><span>TRANSAKSI</span><b id="totalTrx">0</b></div>
+  </div>
+
+  <div class="card">
+    <div class="flex-between"><b>Filter Cabang</b><span id="filterInfo" style="font-size:12px;color:#64748b"></span></div>
+    <select id="filterCabang" onchange="render()">
+      <option value="SEMUA">Semua Cabang (Gabungan)</option>
+      <option value="JOGJA">Jogja</option>
+      <option value="JAKARTA">Jakarta</option>
+      <option value="BANDUNG">Bandung</option>
+      <option value="SURABAYA">Surabaya</option>
+      <option value="MEDAN">Medan</option>
+    </select>
+  </div>
+
+  <div class="card" id="cardCabang">
+    <b>Laporan Per Cabang</b>
+    <div id="listCabang" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <b>➕ Tambah Transaksi</b>
+    <select id="inCabang">
+      <option value="JOGJA">Cabang Jogja</option>
+      <option value="JAKARTA">Cabang Jakarta</option>
+      <option value="BANDUNG">Cabang Bandung</option>
+      <option value="SURABAYA">Cabang Surabaya</option>
+      <option value="MEDAN">Cabang Medan</option>
+    </select>
+    <select id="inJenis">
+      <option value="MASUK">✅ Pemasukan</option>
+      <option value="KELUAR">❌ Pengeluaran</option>
+    </select>
+    <select id="inKategori">
+      <option>Penjualan</option><option>Gaji</option><option>Sewa</option><option>Bahan Baku</option><option>Operasional</option><option>Marketing</option><option>Lainnya</option>
+    </select>
+    <input id="inNominal" type="number" inputmode="numeric" placeholder="Nominal Rp - contoh 500000">
+    <input id="inKet" placeholder="Keterangan - contoh: Penjualan hari ini">
+    <button onclick="addTrx()">Simpan Transaksi</button>
+  </div>
+
+  <div class="card">
+    <div class="flex-between"><b>Riwayat Transaksi</b><button style="width:auto;padding:8px 12px;font-size:12px" class="secondary" onclick="exportCSV()">Export CSV</button></div>
+    <div id="listTrx" style="margin-top:8px"></div>
+    <button class="danger" onclick="resetData()">Hapus Semua Data Demo</button>
+    <button class="secondary" onclick="logout()">Keluar</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+let userRole = localStorage.getItem('ck_role') || '';
+let trx = JSON.parse(localStorage.getItem('ck_trx') || '[]');
+if(trx.length===0){
+  trx=[
+    {cabang:'JOGJA',jenis:'MASUK',kategori:'Penjualan',nominal:3200000,ket:'Penjualan hari ini',tgl:new Date().toLocaleDateString('id-ID')},
+    {cabang:'JAKARTA',jenis:'MASUK',kategori:'Penjualan',nominal:5100000,ket:'Penjualan + Online',tgl:new Date().toLocaleDateString('id-ID')},
+    {cabang:'JOGJA',jenis:'KELUAR',kategori:'Gaji',nominal:1200000,ket:'Gaji admin',tgl:new Date().toLocaleDateString('id-ID')},
+    {cabang:'BANDUNG',jenis:'MASUK',kategori:'Penjualan',nominal:2400000,ket:'Penjualan',tgl:new Date().toLocaleDateString('id-ID')},
+  ];
+  save();
+}
+function save(){ localStorage.setItem('ck_trx', JSON.stringify(trx)); }
+function rupiah(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+
+function login(role){
+  userRole=role; localStorage.setItem('ck_role',role);
+  document.getElementById('page-login').classList.add('hidden');
+  document.getElementById('page-app').classList.remove('hidden');
+  document.getElementById('hello').innerText = role==='OWNER' ? 'Halo, Owner' : 'Halo, Admin '+role;
+  document.getElementById('roleChip').innerText = role;
+  document.getElementById('dateNow').innerText = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  // Admin hanya bisa input cabangnya
+  if(role!=='OWNER'){
+    document.getElementById('inCabang').value=role;
+    document.getElementById('inCabang').disabled=true;
+    document.getElementById('filterCabang').value=role;
+    document.getElementById('filterCabang').disabled=true;
+  } else {
+    document.getElementById('inCabang').disabled=false;
+    document.getElementById('filterCabang').disabled=false;
+  }
+  render();
+}
+function logout(){ localStorage.removeItem('ck_role'); location.reload(); }
+
+function addTrx(){
+  const cabang=document.getElementById('inCabang').value;
+  const jenis=document.getElementById('inJenis').value;
+  const kategori=document.getElementById('inKategori').value;
+  const nominal=parseInt(document.getElementById('inNominal').value);
+  const ket=document.getElementById('inKet').value || kategori;
+  if(!nominal || nominal<=0){ alert('Isi nominal dulu!'); return; }
+  trx.unshift({cabang,jenis,kategori,nominal,ket,tgl:new Date().toLocaleDateString('id-ID')});
+  save();
+  document.getElementById('inNominal').value=''; document.getElementById('inKet').value='';
+  alert('Berhasil disimpan!');
+  render();
+}
+function render(){
+  const filter=document.getElementById('filterCabang').value;
+  let list = trx.filter(t => filter==='SEMUA' || t.cabang===filter);
+  // Admin tidak bisa lihat cabang lain
+  if(userRole!=='OWNER'){ list = trx.filter(t=>t.cabang===userRole); }
+
+  let masuk=0, keluar=0;
+  list.forEach(t=>{ if(t.jenis==='MASUK') masuk+=t.nominal; else keluar+=t.nominal; });
+  document.getElementById('totalMasuk').innerText=rupiah(masuk);
+  document.getElementById('totalKeluar').innerText=rupiah(keluar);
+  document.getElementById('totalLaba').innerText=rupiah(masuk-keluar);
+  document.getElementById('totalTrx').innerText=list.length;
+  document.getElementById('filterInfo').innerText = filter==='SEMUA' ? 'Gabungan' : filter;
+
+  // Per cabang
+  const cabangs=['JOGJA','JAKARTA','BANDUNG','SURABAYA','MEDAN'];
+  let html='';
+  cabangs.forEach(c=>{
+    if(userRole!=='OWNER' && userRole!==c) return;
+    if(filter!=='SEMUA' && filter!==c) return;
+    let m=0,k=0; trx.filter(t=>t.cabang===c).forEach(t=>{ if(t.jenis==='MASUK') m+=t.nominal; else k+=t.nominal; });
+    html+=`<div class="item"><div><b>${c}</b><small>${trx.filter(t=>t.cabang===c).length} transaksi</small></div><div style="text-align:right"><b class="${m-k>=0?'green':'red'}">${rupiah(m-k)}</b><small>Omzet ${rupiah(m)}</small></div></div>`;
+  });
+  document.getElementById('listCabang').innerHTML = html || '<p style="color:#94a3b8;font-size:13px">Belum ada data</p>';
+
+  // Riwayat
+  let html2='';
+  list.slice(0,30).forEach((t,i)=>{
+    html2+=`<div class="item"><div><b>${t.kategori} - ${t.cabang}</b><small>${t.tgl} • ${t.ket}</small></div><b class="${t.jenis==='MASUK'?'green':'red'}">${t.jenis==='MASUK'?'+':'-'} ${rupiah(t.nominal)}</b></div>`;
+  });
+  document.getElementById('listTrx').innerHTML = html2 || '<p style="color:#94a3b8;font-size:13px">Belum ada transaksi</p>';
+}
+function exportCSV(){
+  let csv='Tanggal,Cabang,Jenis,Kategori,Keterangan,Nominal\n';
+  trx.forEach(t=>{ csv+=`${t.tgl},${t.cabang},${t.jenis},${t.kategori},"${t.ket}",${t.nominal}\n`; });
+  let a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='laporan-cabangku.csv'; a.click();
+}
+function resetData(){ if(confirm('Hapus semua data?')){ trx=[]; save(); render(); } }
+
+// Auto login jika sudah login
+if(userRole){ login(userRole); }
+</script>
+
+<!-- Bottom Nav -->
+<div class="tabs" id="bottomNav">
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br>Home</button>
+  <button onclick="document.getElementById('cardCabang').scrollIntoView({behavior:'smooth'})">📊<br>Laporan</button>
+  <button onclick="document.getElementById('inNominal').focus();window.scrollTo({top:600,behavior:'smooth'})">➕<br>Tambah</button>
+  <button onclick="exportCSV()">⬇️<br>Export</button>
+</div>
+
+</body>
+  </html>
