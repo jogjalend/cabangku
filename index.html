@@ -2,69 +2,78 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>CabangKu - Pembukuan Multi Cabang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CabangKu PRO - Pembukuan Multi Cabang</title>
 <meta name="theme-color" content="#2563eb">
 <style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
 body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:90px}
 .header{background:#2563eb;color:#fff;padding:20px 16px 24px;border-radius:0 0 24px 24px}
 .header h1{margin:0;font-size:22px}
-.header p{margin:4px 0 0;opacity:.9;font-size:13px}
 .card{background:#fff;margin:12px 16px 0;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .big{font-size:28px;font-weight:800;margin:6px 0 0}
-.green{color:#059669}.red{color:#dc2626}.blue{color:#2563eb}
+.green{color:#059669}.red{color:#dc2626}
 .row{display:flex;gap:10px}
 .mini{flex:1;background:#fff;padding:12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);text-align:center}
-.mini b{display:block;font-size:16px;margin-top:4px}
-.mini span{font-size:11px;color:#64748b}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-top:8px;font-size:15px;background:#f8fafc}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;margin-top:12px}
+.mini b{display:block;font-size:16px;margin-top:4px}.mini span{font-size:11px;color:#64748b}
+input,select{width:100%;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-top:8px;font-size:15px;background:#f8fafc}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;margin-top:12px;cursor:pointer}
 button.secondary{background:#f1f5f9;color:#0f172a}
 button.danger{background:#fee2e2;color:#dc2626}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f5f9}
+button.small{width:auto;padding:8px 12px;font-size:12px;margin:0}
+button.greenBtn{background:#dcfce7;color:#166534}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f5f9;gap:8px}
 .item:last-child{border:none}
 .item small{color:#64748b;display:block}
 .badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:700}
-.badge-in{background:#dcfce7;color:#166534}
-.badge-out{background:#fee2e2;color:#991b1b}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.badge-in{background:#dcfce7;color:#166534}.badge-out{background:#fee2e2;color:#991b1b}
+.badge-exp{background:#fef3c7;color:#92400e}
+.hidden{display:none!important}
+.login{max-width:420px;margin:40px auto;padding:20px}
+.center{text-align:center}
+.flex-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{padding:6px 12px;border-radius:20px;background:#e0e7ff;font-size:12px;font-weight:700;color:#1e40af}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:99}
 .tabs button{background:none;color:#64748b;margin:0;padding:8px;font-size:12px}
 .tabs button.active{color:#2563eb}
-.hidden{display:none!important}
-.login{max-width:420px;margin:60px auto;padding:20px}
-.logo{font-size:48px;text-align:center}
-.center{text-align:center}
-.flex-between{display:flex;justify-content:space-between;align-items:center}
-.chip{padding:6px 12px;border-radius:20px;background:#e0e7ff;font-size:12px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:100}
+.modal>div{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.alert{background:#fef3c7;border:1px solid #f59e0b;padding:12px;border-radius:12px;font-size:13px;margin:12px 16px 0}
+.alert-red{background:#fee2e2;border-color:#ef4444}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="page-login" class="login">
-  <div class="logo">💰</div>
-  <h1 class="center" style="font-size:28px;margin:10px 0 0">CabangKu</h1>
-  <p class="center" style="color:#64748b;margin:6px 0 20px">Pembukuan Multi Cabang dalam 1 Sistem</p>
+  <div style="font-size:48px;text-align:center">💰</div>
+  <h1 class="center" style="font-size:28px;margin:10px 0 0">CabangKu <span style="font-size:14px;background:#2563eb;color:#fff;padding:3px 8px;border-radius:20px;vertical-align:middle">PRO</span></h1>
+  <p class="center" style="color:#64748b;margin:6px 0 20px">Pembukuan Multi Cabang • Berbayar</p>
   <div class="card" style="margin:0">
-    <b>Login Demo</b>
-    <p style="font-size:13px;color:#64748b">Pilih akun untuk mencoba:</p>
-    <button onclick="login('OWNER')">Masuk sebagai OWNER<br><small style="font-weight:400">Bisa lihat semua cabang</small></button>
-    <button class="secondary" onclick="login('JOGJA')">Masuk sebagai ADMIN JOGJA</button>
-    <button class="secondary" onclick="login('JAKARTA')">Masuk sebagai ADMIN JAKARTA</button>
-    <p style="font-size:12px;color:#94a3b8;text-align:center;margin-top:14px">Demo • Data tersimpan di HP • Tanpa server</p>
+    <b>Login Pelanggan</b>
+    <input id="loginUser" placeholder="Username - contoh: toko-andi" autocomplete="username">
+    <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+    <button onclick="doLogin()">Masuk →</button>
+    <p id="loginError" style="color:#dc2626;font-size:13px;display:none;margin-top:10px"></p>
+    <div style="background:#f8fafc;padding:12px;border-radius:12px;margin-top:14px;font-size:12px;color:#64748b;line-height:1.6">
+      <b style="color:#0f172a">Akun Demo Owner:</b><br>
+      Username: <b style="color:#2563eb">owner</b> • Password: <b style="color:#2563eb">admin123</b><br>
+      Hapus akun ini setelah lu buat akun owner baru!
+    </div>
   </div>
-  <p class="center" style="font-size:12px;color:#64748b;margin-top:16px">Untuk versi jualan, ganti login ini dengan sistem username + password + masa aktif.</p>
+  <p class="center" style="font-size:12px;color:#94a3b8;margin-top:14px">Hubungi Admin untuk aktivasi akun baru.<br>Akun yang expired tidak bisa login.</p>
 </div>
 
 <!-- APP -->
 <div id="page-app" class="hidden">
   <div class="header">
-    <div class="flex-between"><h1 id="hello">Halo, Owner</h1><span class="chip" id="roleChip">OWNER</span></div>
-    <p id="dateNow"></p>
+    <div class="flex-between"><h1 id="hello">Halo</h1><span class="chip" id="roleChip">OWNER</span></div>
+    <p id="dateNow" style="font-size:13px;opacity:.9"></p>
+    <p id="expInfo" style="font-size:12px;background:rgba(255,255,255,.2);padding:8px 10px;border-radius:10px;margin-top:10px"></p>
     <p style="font-size:12px;opacity:.8;margin-top:10px">TOTAL LABA BERSIH</p>
     <div class="big" id="totalLaba">Rp 0</div>
   </div>
+  <div id="expAlert"></div>
 
   <div style="display:flex;gap:10px;margin:12px 16px 0">
     <div class="mini"><span>OMZET</span><b class="green" id="totalMasuk">Rp 0</b></div>
@@ -74,14 +83,7 @@ button.danger{background:#fee2e2;color:#dc2626}
 
   <div class="card">
     <div class="flex-between"><b>Filter Cabang</b><span id="filterInfo" style="font-size:12px;color:#64748b"></span></div>
-    <select id="filterCabang" onchange="render()">
-      <option value="SEMUA">Semua Cabang (Gabungan)</option>
-      <option value="JOGJA">Jogja</option>
-      <option value="JAKARTA">Jakarta</option>
-      <option value="BANDUNG">Bandung</option>
-      <option value="SURABAYA">Surabaya</option>
-      <option value="MEDAN">Medan</option>
-    </select>
+    <select id="filterCabang" onchange="render()"></select>
   </div>
 
   <div class="card" id="cardCabang">
@@ -91,133 +93,223 @@ button.danger{background:#fee2e2;color:#dc2626}
 
   <div class="card">
     <b>➕ Tambah Transaksi</b>
-    <select id="inCabang">
-      <option value="JOGJA">Cabang Jogja</option>
-      <option value="JAKARTA">Cabang Jakarta</option>
-      <option value="BANDUNG">Cabang Bandung</option>
-      <option value="SURABAYA">Cabang Surabaya</option>
-      <option value="MEDAN">Cabang Medan</option>
-    </select>
-    <select id="inJenis">
-      <option value="MASUK">✅ Pemasukan</option>
-      <option value="KELUAR">❌ Pengeluaran</option>
-    </select>
-    <select id="inKategori">
-      <option>Penjualan</option><option>Gaji</option><option>Sewa</option><option>Bahan Baku</option><option>Operasional</option><option>Marketing</option><option>Lainnya</option>
-    </select>
+    <select id="inCabang"></select>
+    <select id="inJenis"><option value="MASUK">✅ Pemasukan</option><option value="KELUAR">❌ Pengeluaran</option></select>
+    <select id="inKategori"><option>Penjualan</option><option>Gaji</option><option>Sewa</option><option>Bahan Baku</option><option>Operasional</option><option>Marketing</option><option>Lainnya</option></select>
     <input id="inNominal" type="number" inputmode="numeric" placeholder="Nominal Rp - contoh 500000">
     <input id="inKet" placeholder="Keterangan - contoh: Penjualan hari ini">
     <button onclick="addTrx()">Simpan Transaksi</button>
   </div>
 
   <div class="card">
-    <div class="flex-between"><b>Riwayat Transaksi</b><button style="width:auto;padding:8px 12px;font-size:12px" class="secondary" onclick="exportCSV()">Export CSV</button></div>
+    <div class="flex-between"><b>Riwayat Transaksi</b><button class="secondary small" onclick="exportCSV()">Export CSV</button></div>
     <div id="listTrx" style="margin-top:8px"></div>
-    <button class="danger" onclick="resetData()">Hapus Semua Data Demo</button>
     <button class="secondary" onclick="logout()">Keluar</button>
+  </div>
+
+  <!-- AKUN - HANYA OWNER -->
+  <div class="card" id="cardAkun">
+    <div class="flex-between"><b>👥 Kelola Akun Pelanggan</b><button class="small" onclick="openModal('modalUser')">+ Buat Akun</button></div>
+    <p style="font-size:12px;color:#64748b;margin:6px 0 0">Buat akun untuk pembeli. Atur cabang & masa aktif. Akun expired otomatis ke-lock.</p>
+    <div id="listUsers" style="margin-top:8px"></div>
+    <button class="secondary" onclick="openModal('modalCabang')">+ Tambah Cabang Baru</button>
+    <div id="listCabangs" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <b>⚙️ Pengaturan Akun Saya</b>
+    <input id="myNewPass" type="password" placeholder="Password baru (kosongkan jika tidak ganti)">
+    <button class="secondary" onclick="changeMyPass()">Ganti Password Saya</button>
+    <button class="danger" onclick="resetData()">Hapus Semua Transaksi (Reset)</button>
   </div>
 </div>
 
+<!-- MODAL BUAT USER -->
+<div id="modalUser" class="modal hidden" onclick="if(event.target===this) closeModal('modalUser')">
+  <div>
+    <div class="flex-between"><h3 style="margin:0">Buat / Edit Akun</h3><button class="secondary small" onclick="closeModal('modalUser')">✕</button></div>
+    <input id="uName" placeholder="Nama Toko / Nama Pelanggan - contoh: Toko Andi">
+    <input id="uUser" placeholder="Username - contoh: toko-andi (huruf kecil, tanpa spasi)">
+    <input id="uPass" placeholder="Password - contoh: 12345">
+    <select id="uRole"><option value="ADMIN">ADMIN - Hanya 1 Cabang</option><option value="OWNER">OWNER - Semua Cabang</option></select>
+    <select id="uCabang"></select>
+    <label style="font-size:12px;color:#64748b;display:block;margin-top:10px">Masa Aktif Sampai Tanggal:</label>
+    <input id="uExp" type="date">
+    <label style="font-size:12px;color:#64748b;display:block;margin-top:8px">Atau Cepat:</label>
+    <div class="row"><button class="secondary" onclick="setExp(7)">+7 Hari</button><button class="secondary" onclick="setExp(30)">+30 Hari</button><button class="secondary" onclick="setExp(90)">+90 Hari</button></div>
+    <button onclick="saveUser()">Simpan Akun</button>
+    <p style="font-size:12px;color:#64748b">Tips: Username + Password ini yang lu kirim ke pembeli via WA.</p>
+  </div>
+</div>
+
+<!-- MODAL CABANG -->
+<div id="modalCabang" class="modal hidden" onclick="if(event.target===this) closeModal('modalCabang')">
+  <div>
+    <div class="flex-between"><h3 style="margin:0">Tambah Cabang</h3><button class="secondary small" onclick="closeModal('modalCabang')">✕</button></div>
+    <input id="newCabang" placeholder="Nama Cabang Baru - contoh: YOGYA-KOTA">
+    <button onclick="addCabang()">Tambah Cabang</button>
+  </div>
+</div>
+
+<div class="tabs" id="bottomNav">
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br>Home</button>
+  <button onclick="document.getElementById('cardCabang').scrollIntoView({behavior:'smooth'})">📊<br>Laporan</button>
+  <button onclick="document.getElementById('inNominal').focus();window.scrollTo({top:600,behavior:'smooth'})">➕<br>Tambah</button>
+  <button onclick="document.getElementById('cardAkun').scrollIntoView({behavior:'smooth'})">👥<br>Akun</button>
+</div>
+
 <script>
-// ===== DATA =====
-let userRole = localStorage.getItem('ck_role') || '';
-let trx = JSON.parse(localStorage.getItem('ck_trx') || '[]');
+let users = JSON.parse(localStorage.getItem('ck_users')||'null');
+if(!users){
+  users=[
+    {id:1,name:'Owner Utama',user:'owner',pass:'admin123',role:'OWNER',cabang:'SEMUA',exp:'2099-12-31'},
+    {id:2,name:'Admin Jogja',user:'admin-jogja',pass:'12345',role:'ADMIN',cabang:'JOGJA',exp: daysFromNow(30)},
+    {id:3,name:'Admin Jakarta',user:'admin-jakarta',pass:'12345',role:'ADMIN',cabang:'JAKARTA',exp: daysFromNow(30)},
+  ];
+  localStorage.setItem('ck_users',JSON.stringify(users));
+}
+let cabangs = JSON.parse(localStorage.getItem('ck_cabangs')||'null');
+if(!cabangs){ cabangs=['JOGJA','JAKARTA','BANDUNG','SURABAYA','MEDAN']; localStorage.setItem('ck_cabangs',JSON.stringify(cabangs)); }
+let trx = JSON.parse(localStorage.getItem('ck_trx')||'[]');
 if(trx.length===0){
   trx=[
     {cabang:'JOGJA',jenis:'MASUK',kategori:'Penjualan',nominal:3200000,ket:'Penjualan hari ini',tgl:new Date().toLocaleDateString('id-ID')},
     {cabang:'JAKARTA',jenis:'MASUK',kategori:'Penjualan',nominal:5100000,ket:'Penjualan + Online',tgl:new Date().toLocaleDateString('id-ID')},
     {cabang:'JOGJA',jenis:'KELUAR',kategori:'Gaji',nominal:1200000,ket:'Gaji admin',tgl:new Date().toLocaleDateString('id-ID')},
     {cabang:'BANDUNG',jenis:'MASUK',kategori:'Penjualan',nominal:2400000,ket:'Penjualan',tgl:new Date().toLocaleDateString('id-ID')},
-  ];
-  save();
+  ]; saveTrx();
 }
-function save(){ localStorage.setItem('ck_trx', JSON.stringify(trx)); }
-function rupiah(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+let currentUser = JSON.parse(sessionStorage.getItem('ck_session')||'null');
+let editUserId = null;
+function daysFromNow(n){ let d=new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+function saveUsers(){ localStorage.setItem('ck_users',JSON.stringify(users)); }
+function saveCabangs(){ localStorage.setItem('ck_cabangs',JSON.stringify(cabangs)); }
+function saveTrx(){ localStorage.setItem('ck_trx',JSON.stringify(trx)); }
+function rupiah(n){ return 'Rp '+Number(n).toLocaleString('id-ID'); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function isExpired(u){ return u.exp < todayStr(); }
+function daysLeft(u){ return Math.ceil((new Date(u.exp)-new Date())/86400000); }
+function openModal(id){ document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); editUserId=null; }
+function setExp(n){ document.getElementById('uExp').value = daysFromNow(n); }
 
-function login(role){
-  userRole=role; localStorage.setItem('ck_role',role);
+function doLogin(){
+  let u = document.getElementById('loginUser').value.trim().toLowerCase();
+  let p = document.getElementById('loginPass').value;
+  let err = document.getElementById('loginError');
+  let found = users.find(x=>x.user===u && x.pass===p);
+  if(!found){ err.style.display='block'; err.innerText='❌ Username / Password salah!'; return; }
+  if(isExpired(found)){ err.style.display='block'; err.innerText='⛔ Akun ini EXPIRED pada '+found.exp+'. Hubungi Admin untuk perpanjang!'; return; }
+  sessionStorage.setItem('ck_session', JSON.stringify(found));
+  currentUser = found;
+  showApp();
+}
+function logout(){ sessionStorage.removeItem('ck_session'); location.reload(); }
+function showApp(){
   document.getElementById('page-login').classList.add('hidden');
   document.getElementById('page-app').classList.remove('hidden');
-  document.getElementById('hello').innerText = role==='OWNER' ? 'Halo, Owner' : 'Halo, Admin '+role;
-  document.getElementById('roleChip').innerText = role;
+  document.getElementById('hello').innerText = 'Halo, '+currentUser.name;
+  document.getElementById('roleChip').innerText = currentUser.role + (currentUser.role==='ADMIN' ? ' • '+currentUser.cabang : '');
   document.getElementById('dateNow').innerText = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  // Admin hanya bisa input cabangnya
-  if(role!=='OWNER'){
-    document.getElementById('inCabang').value=role;
-    document.getElementById('inCabang').disabled=true;
-    document.getElementById('filterCabang').value=role;
-    document.getElementById('filterCabang').disabled=true;
-  } else {
-    document.getElementById('inCabang').disabled=false;
-    document.getElementById('filterCabang').disabled=false;
-  }
+  let dl = daysLeft(currentUser);
+  document.getElementById('expInfo').innerText = currentUser.role==='OWNER' && currentUser.user==='owner' ? 'Akun Owner Utama • Aktif Selamanya' : 'Masa Aktif Sampai: '+currentUser.exp+' • Sisa '+dl+' hari';
+  let alertBox = document.getElementById('expAlert');
+  if(dl<=7 && dl>=0){ alertBox.innerHTML = '<div class="alert">⚠️ Masa aktif lu tinggal '+dl+' hari lagi! Segera perpanjang ke Admin biar gak ke-lock.</div>'; }
+  else alertBox.innerHTML='';
+  // Hanya OWNER bisa liat menu Akun
+  document.getElementById('cardAkun').style.display = currentUser.role==='OWNER' ? 'block' : 'none';
+  buildCabangSelects();
   render();
 }
-function logout(){ localStorage.removeItem('ck_role'); location.reload(); }
-
+function buildCabangSelects(){
+  let filter = document.getElementById('filterCabang');
+  let inc = document.getElementById('inCabang');
+  let uc = document.getElementById('uCabang');
+  if(currentUser.role==='ADMIN'){
+    filter.innerHTML = '<option value="'+currentUser.cabang+'">'+currentUser.cabang+' (Cabang Kamu)</option>';
+    inc.innerHTML = '<option value="'+currentUser.cabang+'">'+currentUser.cabang+'</option>';
+    uc.innerHTML = cabangs.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  } else {
+    filter.innerHTML = '<option value="SEMUA">Semua Cabang (Gabungan)</option>' + cabangs.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+    inc.innerHTML = cabangs.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+    uc.innerHTML = '<option value="SEMUA">SEMUA (Untuk OWNER)</option>' + cabangs.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  }
+}
 function addTrx(){
-  const cabang=document.getElementById('inCabang').value;
-  const jenis=document.getElementById('inJenis').value;
-  const kategori=document.getElementById('inKategori').value;
-  const nominal=parseInt(document.getElementById('inNominal').value);
-  const ket=document.getElementById('inKet').value || kategori;
-  if(!nominal || nominal<=0){ alert('Isi nominal dulu!'); return; }
+  let cabang=document.getElementById('inCabang').value;
+  let jenis=document.getElementById('inJenis').value;
+  let kategori=document.getElementById('inKategori').value;
+  let nominal=parseInt(document.getElementById('inNominal').value);
+  let ket=document.getElementById('inKet').value||kategori;
+  if(!nominal||nominal<=0){ alert('Isi nominal dulu!'); return; }
   trx.unshift({cabang,jenis,kategori,nominal,ket,tgl:new Date().toLocaleDateString('id-ID')});
-  save();
-  document.getElementById('inNominal').value=''; document.getElementById('inKet').value='';
-  alert('Berhasil disimpan!');
-  render();
+  saveTrx(); document.getElementById('inNominal').value=''; document.getElementById('inKet').value='';
+  alert('Berhasil disimpan!'); render();
 }
 function render(){
-  const filter=document.getElementById('filterCabang').value;
-  let list = trx.filter(t => filter==='SEMUA' || t.cabang===filter);
-  // Admin tidak bisa lihat cabang lain
-  if(userRole!=='OWNER'){ list = trx.filter(t=>t.cabang===userRole); }
-
-  let masuk=0, keluar=0;
-  list.forEach(t=>{ if(t.jenis==='MASUK') masuk+=t.nominal; else keluar+=t.nominal; });
+  let filter=document.getElementById('filterCabang').value;
+  let list = trx.filter(t=> filter==='SEMUA' || t.cabang===filter);
+  if(currentUser.role==='ADMIN') list = trx.filter(t=>t.cabang===currentUser.cabang);
+  let masuk=0, keluar=0; list.forEach(t=>{ if(t.jenis==='MASUK') masuk+=t.nominal; else keluar+=t.nominal; });
   document.getElementById('totalMasuk').innerText=rupiah(masuk);
   document.getElementById('totalKeluar').innerText=rupiah(keluar);
   document.getElementById('totalLaba').innerText=rupiah(masuk-keluar);
   document.getElementById('totalTrx').innerText=list.length;
-  document.getElementById('filterInfo').innerText = filter==='SEMUA' ? 'Gabungan' : filter;
-
-  // Per cabang
-  const cabangs=['JOGJA','JAKARTA','BANDUNG','SURABAYA','MEDAN'];
+  document.getElementById('filterInfo').innerText = filter==='SEMUA'?'Gabungan':filter;
   let html='';
   cabangs.forEach(c=>{
-    if(userRole!=='OWNER' && userRole!==c) return;
+    if(currentUser.role==='ADMIN' && currentUser.cabang!==c) return;
     if(filter!=='SEMUA' && filter!==c) return;
     let m=0,k=0; trx.filter(t=>t.cabang===c).forEach(t=>{ if(t.jenis==='MASUK') m+=t.nominal; else k+=t.nominal; });
-    html+=`<div class="item"><div><b>${c}</b><small>${trx.filter(t=>t.cabang===c).length} transaksi</small></div><div style="text-align:right"><b class="${m-k>=0?'green':'red'}">${rupiah(m-k)}</b><small>Omzet ${rupiah(m)}</small></div></div>`;
+    html+='<div class="item"><div><b>'+c+'</b><small>'+trx.filter(t=>t.cabang===c).length+' transaksi</small></div><div style="text-align:right"><b class="'+(m-k>=0?'green':'red')+'">'+rupiah(m-k)+'</b><small>Omzet '+rupiah(m)+'</small></div></div>';
   });
-  document.getElementById('listCabang').innerHTML = html || '<p style="color:#94a3b8;font-size:13px">Belum ada data</p>';
-
-  // Riwayat
-  let html2='';
-  list.slice(0,30).forEach((t,i)=>{
-    html2+=`<div class="item"><div><b>${t.kategori} - ${t.cabang}</b><small>${t.tgl} • ${t.ket}</small></div><b class="${t.jenis==='MASUK'?'green':'red'}">${t.jenis==='MASUK'?'+':'-'} ${rupiah(t.nominal)}</b></div>`;
+  document.getElementById('listCabang').innerHTML = html||'<p style="color:#94a3b8;font-size:13px">Belum ada data</p>';
+  let html2=''; list.slice(0,30).forEach(t=>{ html2+='<div class="item"><div><b>'+t.kategori+' - '+t.cabang+'</b><small>'+t.tgl+' • '+t.ket+'</small></div><b class="'+(t.jenis==='MASUK'?'green':'red')+'">'+(t.jenis==='MASUK'?'+':'-')+' '+rupiah(t.nominal)+'</b></div>'; });
+  document.getElementById('listTrx').innerHTML = html2||'<p style="color:#94a3b8;font-size:13px">Belum ada transaksi</p>';
+  renderUsers();
+}
+function renderUsers(){
+  if(currentUser.role!=='OWNER') return;
+  let h='';
+  users.forEach(u=>{
+    let exp = isExpired(u);
+    let dl = daysLeft(u);
+    h+='<div class="item"><div><b>'+u.name+'</b><small>@'+u.user+' • '+u.role+' • '+(u.role==='OWNER'?'Semua Cabang':u.cabang)+' • Pass: '+u.pass+'</small><small>'+(exp?'<span style="color:#dc2626;font-weight:700">⛔ EXPIRED '+u.exp+'</span>':'Aktif sampai '+u.exp+' • Sisa '+dl+' hari')+'</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="small greenBtn" onclick="extendUser('+u.id+')">+30 Hari</button><button class="small secondary" onclick="editUser('+u.id+')">Edit</button><button class="small danger" onclick="deleteUser('+u.id+')">Hapus</button></div></div>';
   });
-  document.getElementById('listTrx').innerHTML = html2 || '<p style="color:#94a3b8;font-size:13px">Belum ada transaksi</p>';
+  document.getElementById('listUsers').innerHTML=h;
+  document.getElementById('listCabangs').innerHTML = '<b style="font-size:13px">Daftar Cabang:</b> ' + cabangs.map(c=>'<span style="background:#f1f5f9;padding:4px 8px;border-radius:20px;font-size:12px;margin:2px;display:inline-block">'+c+' <a href="#" onclick="deleteCabang(\''+c+'\');return false" style="color:#dc2626;text-decoration:none">✕</a></span>').join(' ');
 }
-function exportCSV(){
-  let csv='Tanggal,Cabang,Jenis,Kategori,Keterangan,Nominal\n';
-  trx.forEach(t=>{ csv+=`${t.tgl},${t.cabang},${t.jenis},${t.kategori},"${t.ket}",${t.nominal}\n`; });
-  let a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='laporan-cabangku.csv'; a.click();
+function saveUser(){
+  let name=document.getElementById('uName').value.trim();
+  let user=document.getElementById('uUser').value.trim().toLowerCase();
+  let pass=document.getElementById('uPass').value;
+  let role=document.getElementById('uRole').value;
+  let cabang=document.getElementById('uCabang').value;
+  let exp=document.getElementById('uExp').value;
+  if(!name||!user||!pass||!exp){ alert('Lengkapi semua!'); return; }
+  if(editUserId){
+    let u=users.find(x=>x.id===editUserId); u.name=name; u.user=user; u.pass=pass; u.role=role; u.cabang=cabang; u.exp=exp;
+  } else {
+    if(users.find(x=>x.user===user)){ alert('Username sudah dipakai!'); return; }
+    users.push({id:Date.now(),name,user,pass,role,cabang,exp});
+  }
+  saveUsers(); closeModal('modalUser'); render();
+  alert('Akun disimpan! Kirim ini ke pembeli:\nUsername: '+user+'\nPassword: '+pass+'\nAktif sampai: '+exp);
+  document.getElementById('uName').value=''; document.getElementById('uUser').value=''; document.getElementById('uPass').value=''; document.getElementById('uExp').value='';
 }
-function resetData(){ if(confirm('Hapus semua data?')){ trx=[]; save(); render(); } }
-
-// Auto login jika sudah login
-if(userRole){ login(userRole); }
+function editUser(id){
+  let u=users.find(x=>x.id===id); editUserId=id;
+  document.getElementById('uName').value=u.name; document.getElementById('uUser').value=u.user; document.getElementById('uPass').value=u.pass; document.getElementById('uRole').value=u.role; document.getElementById('uCabang').value=u.cabang; document.getElementById('uExp').value=u.exp;
+  openModal('modalUser');
+}
+function deleteUser(id){ if(confirm('Hapus akun ini?')){ users=users.filter(x=>x.id!==id); saveUsers(); render(); } }
+function extendUser(id){ let u=users.find(x=>x.id===id); let d=new Date(u.exp); if(d<new Date()) d=new Date(); d.setDate(d.getDate()+30); u.exp=d.toISOString().slice(0,10); saveUsers(); render(); alert('Diperpanjang sampai '+u.exp); }
+function addCabang(){ let n=document.getElementById('newCabang').value.trim().toUpperCase(); if(!n) return; if(cabangs.includes(n)){ alert('Sudah ada!'); return; } cabangs.push(n); saveCabangs(); buildCabangSelects(); render(); closeModal('modalCabang'); document.getElementById('newCabang').value=''; }
+function deleteCabang(c){ if(confirm('Hapus cabang '+c+'? Transaksi lama tetap ada.')){ cabangs=cabangs.filter(x=>x!==c); saveCabangs(); buildCabangSelects(); render(); } }
+function changeMyPass(){ let np=document.getElementById('myNewPass').value; if(!np){ alert('Isi password baru!'); return; } currentUser.pass=np; let u=users.find(x=>x.id===currentUser.id); if(u) u.pass=np; saveUsers(); sessionStorage.setItem('ck_session',JSON.stringify(currentUser)); document.getElementById('myNewPass').value=''; alert('Password berhasil diganti!'); }
+function exportCSV(){ let csv='Tanggal,Cabang,Jenis,Kategori,Keterangan,Nominal\n'; trx.forEach(t=>{ csv+=t.tgl+','+t.cabang+','+t.jenis+','+t.kategori+',"'+t.ket+'",'+t.nominal+'\n'; }); let a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,[STRIPPED] a.download='laporan-cabangku.csv'; a.click(); }
+function resetData(){ if(confirm('Hapus SEMUA transaksi?')){ trx=[]; saveTrx(); render(); } }
+if(currentUser){ if(isExpired(currentUser)){ sessionStorage.removeItem('ck_session'); } else { showApp(); } }
 </script>
-
-<!-- Bottom Nav -->
-<div class="tabs" id="bottomNav">
-  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br>Home</button>
-  <button onclick="document.getElementById('cardCabang').scrollIntoView({behavior:'smooth'})">📊<br>Laporan</button>
-  <button onclick="document.getElementById('inNominal').focus();window.scrollTo({top:600,behavior:'smooth'})">➕<br>Tambah</button>
-  <button onclick="exportCSV()">⬇️<br>Export</button>
-</div>
-
 </body>
   </html>
