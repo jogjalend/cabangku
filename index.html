@@ -1,378 +1,71 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CabangKu PRO - Pembukuan Multi Cabang</title>
-<meta name="theme-color" content="#2563eb">
-<style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:90px}
-.header{background:#2563eb;color:#fff;padding:20px 16px 24px;border-radius:0 0 24px 24px}
-.header h1{margin:0;font-size:22px}
-.card{background:#fff;margin:12px 16px 0;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.big{font-size:28px;font-weight:800;margin:6px 0 0}
-.green{color:#059669}.red{color:#dc2626}
-.row{display:flex;gap:10px}
-.mini{flex:1;background:#fff;padding:12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);text-align:center}
-.mini b{display:block;font-size:16px;margin-top:4px}.mini span{font-size:11px;color:#64748b}
-input,select{width:100%;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-top:8px;font-size:15px;background:#f8fafc}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;margin-top:12px;cursor:pointer}
-button.secondary{background:#f1f5f9;color:#0f172a}
-button.danger{background:#fee2e2;color:#dc2626}
-button.small{width:auto;padding:8px 12px;font-size:12px;margin:0}
-button.greenBtn{background:#dcfce7;color:#166534}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f5f9;gap:8px}
-.item:last-child{border:none}
-.item small{color:#64748b;display:block}
-.hidden{display:none!important}
-.login{max-width:420px;margin:40px auto;padding:20px}
-.center{text-align:center}
-.flex-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chip{padding:6px 12px;border-radius:20px;background:#e0e7ff;font-size:12px;font-weight:700;color:#1e40af}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:99}
-.tabs button{background:none;color:#64748b;margin:0;padding:8px;font-size:12px}
-.tabs button.active{color:#2563eb}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:100}
-.modal>div{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
-.alert{background:#fef3c7;border:1px solid #f59e0b;padding:12px;border-radius:12px;font-size:13px;margin:12px 16px 0}
-</style>
-</head>
-<body>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CabangKu - Supabase</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff;padding:16px}
+.card{background:#1e293b;padding:16px;border-radius:16px;margin-bottom:12px}
+input,select{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;background:#0f172a;color:#fff}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;font-weight:800;cursor:pointer}
+.btn2{background:#3b82f6}.btn3{background:#ef4444}.row{display:flex;gap:10px}.row>div{flex:1;background:#1e293b;padding:14px;border-radius:14px;text-align:center}
+h2{margin:0 0 8px}.small{font-size:12px;opacity:.7}.item{background:#0f172a;padding:10px;border-radius:10px;margin-top:8px;display:flex;justify-content:space-between}
+</style></head><body>
 
-<!-- LOGIN -->
-<div id="page-login" class="login">
-  <div style="font-size:48px;text-align:center">💰</div>
-  <h1 class="center" style="font-size:28px;margin:10px 0 0">CabangKu <span style="font-size:14px;background:#2563eb;color:#fff;padding:3px 8px;border-radius:20px;vertical-align:middle">PRO</span></h1>
-  <p class="center" style="color:#64748b;margin:6px 0 20px">Pembukuan Multi Cabang • Berbayar</p>
-  <div class="card" style="margin:0">
-    <b>Login Pelanggan</b>
-    <input id="loginUser" placeholder="Username - contoh: owner" autocomplete="username">
-    <input id="loginPass" type="password" placeholder="Password - contoh: admin123" autocomplete="current-password">
-    <button id="btnLogin" onclick="doLogin()">Masuk →</button>
-    <p id="loginError" style="color:#dc2626;font-size:13px;display:none;margin-top:10px"></p>
-    <p id="loginOk" style="color:#059669;font-size:13px;display:none;margin-top:10px">Login berhasil, membuka dashboard...</p>
-    <div style="background:#f8fafc;padding:12px;border-radius:12px;margin-top:14px;font-size:12px;color:#64748b;line-height:1.6">
-      <b style="color:#0f172a">Akun Owner:</b><br>
-      Username: <b style="color:#2563eb">owner</b> • Password: <b style="color:#2563eb">admin123</b>
-    </div>
-  </div>
-  <p class="center" style="font-size:12px;color:#94a3b8;margin-top:14px">Hubungi Admin untuk aktivasi akun baru.<br>Akun yang expired tidak bisa login.</p>
+<div id="loginPage">
+<h1>🏪 CabangKu</h1><p class="small">Database Cloud - Supabase JogjaLend</p>
+<div class="card"><h2>Login</h2>
+<input id="u" placeholder="Username: owner"><input id="p" type="password" placeholder="Password: admin123">
+<button onclick="login()">MASUK</button>
+<p class="small">Demo: owner / admin123</p></div>
 </div>
 
-<!-- APP -->
-<div id="page-app" class="hidden">
-  <div class="header">
-    <div class="flex-between"><h1 id="hello">Halo</h1><span class="chip" id="roleChip">OWNER</span></div>
-    <p id="dateNow" style="font-size:13px;opacity:.9"></p>
-    <p id="expInfo" style="font-size:12px;background:rgba(255,255,255,.2);padding:8px 10px;border-radius:10px;margin-top:10px"></p>
-    <p style="font-size:12px;opacity:.8;margin-top:10px">TOTAL LABA BERSIH</p>
-    <div class="big" id="totalLaba">Rp 0</div>
-  </div>
-  <div id="expAlert"></div>
+<div id="app" style="display:none">
+<div class="row"><div><b id="omset">Rp 0</b><br><span class="small">Omset Bulan Ini</span></div>
+<div><b id="jml">0</b><br><span class="small">Transaksi</span></div></div>
 
-  <div style="display:flex;gap:10px;margin:12px 16px 0">
-    <div class="mini"><span>OMZET</span><b class="green" id="totalMasuk">Rp 0</b></div>
-    <div class="mini"><span>PENGELUARAN</span><b class="red" id="totalKeluar">Rp 0</b></div>
-    <div class="mini"><span>TRANSAKSI</span><b id="totalTrx">0</b></div>
-  </div>
+<div class="card"><h2>➕ Input Transaksi</h2>
+<select id="cabang"><option>JOGJA</option><option>JAKARTA</option><option>BANDUNG</option></select>
+<select id="jenis"><option value="MASUK">💰 Uang Masuk</option><option value="KELUAR">💸 Uang Keluar</option></select>
+<input id="kat" placeholder="Kategori: ex: Penjualan / Gaji">
+<input id="nom" type="number" placeholder="Nominal: ex: 50000">
+<input id="ket" placeholder="Keterangan">
+<button onclick="simpan()">SIMPAN KE CLOUD ☁️</button></div>
 
-  <div class="card">
-    <div class="flex-between"><b>Filter Cabang</b><span id="filterInfo" style="font-size:12px;color:#64748b"></span></div>
-    <select id="filterCabang" onchange="render()"></select>
-  </div>
-
-  <div class="card" id="cardCabang">
-    <b>Laporan Per Cabang</b>
-    <div id="listCabang" style="margin-top:8px"></div>
-  </div>
-
-  <div class="card">
-    <b>➕ Tambah Transaksi</b>
-    <select id="inCabang"></select>
-    <select id="inJenis"><option value="MASUK">✅ Pemasukan</option><option value="KELUAR">❌ Pengeluaran</option></select>
-    <select id="inKategori"><option>Penjualan</option><option>Gaji</option><option>Sewa</option><option>Bahan Baku</option><option>Operasional</option><option>Marketing</option><option>Lainnya</option></select>
-    <input id="inNominal" type="number" inputmode="numeric" placeholder="Nominal Rp - contoh 500000">
-    <input id="inKet" placeholder="Keterangan - contoh: Penjualan hari ini">
-    <button onclick="addTrx()">Simpan Transaksi</button>
-  </div>
-
-  <div class="card">
-    <div class="flex-between"><b>Riwayat Transaksi</b><button class="secondary small" onclick="exportCSV()">Export CSV</button></div>
-    <div id="listTrx" style="margin-top:8px"></div>
-    <button class="secondary" onclick="logout()">Keluar</button>
-  </div>
-
-  <div class="card" id="cardAkun">
-    <div class="flex-between"><b>👥 Kelola Akun Pelanggan</b><button class="small" onclick="openModal('modalUser')">+ Buat Akun</button></div>
-    <p style="font-size:12px;color:#64748b;margin:6px 0 0">Buat akun untuk pembeli. Atur cabang & masa aktif. Akun expired otomatis ke-lock.</p>
-    <div id="listUsers" style="margin-top:8px"></div>
-    <button class="secondary" onclick="openModal('modalCabang')">+ Tambah Cabang Baru</button>
-    <div id="listCabangs" style="margin-top:10px"></div>
-  </div>
-
-  <div class="card">
-    <b>⚙️ Pengaturan Akun Saya</b>
-    <input id="myNewPass" type="password" placeholder="Password baru (kosongkan jika tidak ganti)">
-    <button class="secondary" onclick="changeMyPass()">Ganti Password Saya</button>
-    <button class="danger" onclick="resetData()">Hapus Semua Transaksi (Reset)</button>
-  </div>
-</div>
-
-<!-- MODAL USER -->
-<div id="modalUser" class="modal hidden" onclick="if(event.target===this) closeModal('modalUser')">
-  <div>
-    <div class="flex-between"><h3 style="margin:0">Buat / Edit Akun</h3><button class="secondary small" onclick="closeModal('modalUser')">✕</button></div>
-    <input id="uName" placeholder="Nama Toko - contoh: Toko Andi">
-    <input id="uUser" placeholder="Username - contoh: toko-andi">
-    <input id="uPass" placeholder="Password - contoh: 12345">
-    <select id="uRole"><option value="ADMIN">ADMIN - Hanya 1 Cabang</option><option value="OWNER">OWNER - Semua Cabang</option></select>
-    <select id="uCabang"></select>
-    <label style="font-size:12px;color:#64748b;display:block;margin-top:10px">Masa Aktif Sampai Tanggal:</label>
-    <input id="uExp" type="date">
-    <div class="row"><button class="secondary" onclick="setExp(7)">+7 Hari</button><button class="secondary" onclick="setExp(30)">+30 Hari</button><button class="secondary" onclick="setExp(90)">+90 Hari</button></div>
-    <button onclick="saveUser()">Simpan Akun</button>
-  </div>
-</div>
-
-<!-- MODAL CABANG -->
-<div id="modalCabang" class="modal hidden" onclick="if(event.target===this) closeModal('modalCabang')">
-  <div>
-    <div class="flex-between"><h3 style="margin:0">Tambah Cabang</h3><button class="secondary small" onclick="closeModal('modalCabang')">✕</button></div>
-    <input id="newCabang" placeholder="Nama Cabang Baru - contoh: YOGYA-KOTA">
-    <button onclick="addCabang()">Tambah Cabang</button>
-  </div>
-</div>
-
-<div class="tabs">
-  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br>Home</button>
-  <button onclick="document.getElementById('cardCabang').scrollIntoView({behavior:'smooth'})">📊<br>Laporan</button>
-  <button onclick="document.getElementById('inNominal').focus();window.scrollTo({top:600,behavior:'smooth'})">➕<br>Tambah</button>
-  <button onclick="document.getElementById('cardAkun').scrollIntoView({behavior:'smooth'})">👥<br>Akun</button>
+<div class="card"><h2>📋 Riwayat Terbaru</h2><div id="list"></div>
+<button class="btn2" onclick="load()">🔄 Refresh Data</button>
+<button class="btn3" onclick="logout()">Logout</button></div>
 </div>
 
 <script>
-function daysFromNow(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
-function todayStr(){ return new Date().toISOString().slice(0,10); }
-function rupiah(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
-function isExpired(u){ return u.exp < todayStr(); }
-function daysLeft(u){ return Math.ceil((new Date(u.exp) - new Date())/86400000); }
-
-var users = JSON.parse(localStorage.getItem('ck_users') || 'null');
-if(!users){
-  users=[
-    {id:1,name:'Owner Utama',user:'owner',pass:'admin123',role:'OWNER',cabang:'SEMUA',exp:'2099-12-31'},
-    {id:2,name:'Admin Jogja',user:'admin-jogja',pass:'12345',role:'ADMIN',cabang:'JOGJA',exp:daysFromNow(30)},
-    {id:3,name:'Admin Jakarta',user:'admin-jakarta',pass:'12345',role:'ADMIN',cabang:'JAKARTA',exp:daysFromNow(30)}
-  ];
-  localStorage.setItem('ck_users', JSON.stringify(users));
+const SUPABASE_URL = "https://xgkppewjgkjajkjfxwmd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8wOB5hpvxE-88_McvWsGPA_s6moCtgD";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let me=null;
+async function login(){
+  const username=document.getElementById('u').value;
+  const password=document.getElementById('p').value;
+  const {data,error}=await sb.from('users').select('*').eq('username',username).eq('password',password).single();
+  if(error||!data){alert('Login gagal! Cek username/password');return;}
+  me=data; document.getElementById('loginPage').style.display='none';
+  document.getElementById('app').style.display='block'; load();
 }
-var cabangs = JSON.parse(localStorage.getItem('ck_cabangs') || 'null');
-if(!cabangs){ cabangs=['JOGJA','JAKARTA','BANDUNG','SURABAYA','MEDAN']; localStorage.setItem('ck_cabangs', JSON.stringify(cabangs)); }
-var trx = JSON.parse(localStorage.getItem('ck_trx') || '[]');
-if(trx.length===0){
-  trx=[
-    {cabang:'JOGJA',jenis:'MASUK',kategori:'Penjualan',nominal:3200000,ket:'Penjualan hari ini',tgl:new Date().toLocaleDateString('id-ID')},
-    {cabang:'JAKARTA',jenis:'MASUK',kategori:'Penjualan',nominal:5100000,ket:'Penjualan + Online',tgl:new Date().toLocaleDateString('id-ID')},
-    {cabang:'JOGJA',jenis:'KELUAR',kategori:'Gaji',nominal:1200000,ket:'Gaji admin',tgl:new Date().toLocaleDateString('id-ID')},
-    {cabang:'BANDUNG',jenis:'MASUK',kategori:'Penjualan',nominal:2400000,ket:'Penjualan',tgl:new Date().toLocaleDateString('id-ID')}
-  ];
-  localStorage.setItem('ck_trx', JSON.stringify(trx));
+async function simpan(){
+  const cabang=document.getElementById('cabang').value;
+  const jenis=document.getElementById('jenis').value;
+  const kategori=document.getElementById('kat').value||'Umum';
+  const nominal=parseInt(document.getElementById('nom').value||0);
+  const ket=document.getElementById('ket').value||'';
+  if(!nominal){alert('Isi nominal dulu!');return;}
+  const {error}=await sb.from('transaksi').insert({cabang,jenis,kategori,nominal,ket,tgl:new Date().toISOString().slice(0,10),username:me.username});
+  if(error){alert('Gagal: '+error.message);return;}
+  alert('Tersimpan di Cloud! ✅'); document.getElementById('nom').value=''; document.getElementById('ket').value=''; load();
 }
-var currentUser = JSON.parse(sessionStorage.getItem('ck_session') || 'null');
-var editUserId = null;
-
-function saveUsers(){ localStorage.setItem('ck_users', JSON.stringify(users)); }
-function saveCabangs(){ localStorage.setItem('ck_cabangs', JSON.stringify(cabangs)); }
-function saveTrx(){ localStorage.setItem('ck_trx', JSON.stringify(trx)); }
-function openModal(id){ document.getElementById(id).classList.remove('hidden'); }
-function closeModal(id){ document.getElementById(id).classList.add('hidden'); editUserId=null; }
-function setExp(n){ document.getElementById('uExp').value = daysFromNow(n); }
-function showError(msg){ var e=document.getElementById('loginError'); e.style.display='block'; e.innerText=msg; document.getElementById('loginOk').style.display='none'; }
-function showOk(){ document.getElementById('loginError').style.display='none'; document.getElementById('loginOk').style.display='block'; }
-
-function doLogin(){
-  var btn=document.getElementById('btnLogin');
-  btn.innerText='Memeriksa...';
-  setTimeout(function(){
-    btn.innerText='Masuk →';
-    var u=document.getElementById('loginUser').value.trim().toLowerCase();
-    var p=document.getElementById('loginPass').value;
-    if(!u || !p){ showError('❌ Isi username dan password dulu!'); return; }
-    var found=null;
-    for(var i=0;i<users.length;i++){ if(users[i].user===u && users[i].pass===p){ found=users[i]; break; } }
-    if(!found){ showError('❌ Username / Password salah! Cek lagi. Username harus huruf kecil: owner'); return; }
-    if(isExpired(found)){ showError('⛔ Akun ini EXPIRED pada '+found.exp+'. Hubungi Admin untuk perpanjang!'); return; }
-    showOk();
-    sessionStorage.setItem('ck_session', JSON.stringify(found));
-    currentUser=found;
-    setTimeout(showApp, 300);
-  }, 200);
+async function load(){
+  const {data}=await sb.from('transaksi').select('*').order('id',{ascending:false}).limit(20);
+  let total=0, html='';
+  (data||[]).forEach(t=>{ if(t.jenis==='MASUK') total+=t.nominal; html+=`<div class="item"><span>${t.cabang} - ${t.kategori}<br><small>${t.tgl} | ${t.ket}</small></span><b style="color:${t.jenis==='MASUK'?'#22c55e':'#ef4444'}">${t.jenis==='MASUK'?'+':'-'} Rp ${t.nominal.toLocaleString('id-ID')}</b></div>`;});
+  document.getElementById('omset').innerText='Rp '+total.toLocaleString('id-ID');
+  document.getElementById('jml').innerText=(data||[]).length;
+  document.getElementById('list').innerHTML=html||'Belum ada transaksi';
 }
-
-function logout(){ sessionStorage.removeItem('ck_session'); location.reload(); }
-
-function showApp(){
-  document.getElementById('page-login').classList.add('hidden');
-  document.getElementById('page-app').classList.remove('hidden');
-  document.getElementById('hello').innerText='Halo, '+currentUser.name;
-  document.getElementById('roleChip').innerText=currentUser.role + (currentUser.role==='ADMIN' ? ' • '+currentUser.cabang : '');
-  document.getElementById('dateNow').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  var dl=daysLeft(currentUser);
-  document.getElementById('expInfo').innerText=(currentUser.user==='owner' ? 'Akun Owner Utama • Aktif Selamanya' : 'Masa Aktif Sampai: '+currentUser.exp+' • Sisa '+dl+' hari');
-  var alertBox=document.getElementById('expAlert');
-  if(dl<=7 && dl>=0 && currentUser.user!=='owner'){ alertBox.innerHTML='<div class="alert">⚠️ Masa aktif tinggal '+dl+' hari lagi! Segera perpanjang ke Admin.</div>'; } else { alertBox.innerHTML=''; }
-  document.getElementById('cardAkun').style.display=(currentUser.role==='OWNER' ? 'block' : 'none');
-  buildCabangSelects();
-  render();
-}
-
-function buildCabangSelects(){
-  var filter=document.getElementById('filterCabang');
-  var inc=document.getElementById('inCabang');
-  var uc=document.getElementById('uCabang');
-  if(currentUser.role==='ADMIN'){
-    filter.innerHTML='<option value="'+currentUser.cabang+'">'+currentUser.cabang+'</option>';
-    inc.innerHTML='<option value="'+currentUser.cabang+'">'+currentUser.cabang+'</option>';
-    uc.innerHTML=cabangs.map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('');
-  } else {
-    filter.innerHTML='<option value="SEMUA">Semua Cabang (Gabungan)</option>' + cabangs.map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('');
-    inc.innerHTML=cabangs.map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('');
-    uc.innerHTML='<option value="SEMUA">SEMUA (Untuk OWNER)</option>' + cabangs.map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('');
-  }
-}
-
-function addTrx(){
-  var cabang=document.getElementById('inCabang').value;
-  var jenis=document.getElementById('inJenis').value;
-  var kategori=document.getElementById('inKategori').value;
-  var nominal=parseInt(document.getElementById('inNominal').value);
-  var ket=document.getElementById('inKet').value || kategori;
-  if(!nominal || nominal<=0){ alert('Isi nominal dulu!'); return; }
-  trx.unshift({cabang:cabang,jenis:jenis,kategori:kategori,nominal:nominal,ket:ket,tgl:new Date().toLocaleDateString('id-ID')});
-  saveTrx();
-  document.getElementById('inNominal').value='';
-  document.getElementById('inKet').value='';
-  alert('Berhasil disimpan!');
-  render();
-}
-
-function render(){
-  var filter=document.getElementById('filterCabang').value;
-  var list=trx.filter(function(t){ return filter==='SEMUA' || t.cabang===filter; });
-  if(currentUser.role==='ADMIN'){ list=trx.filter(function(t){ return t.cabang===currentUser.cabang; }); }
-  var masuk=0, keluar=0;
-  list.forEach(function(t){ if(t.jenis==='MASUK'){ masuk+=t.nominal; } else { keluar+=t.nominal; } });
-  document.getElementById('totalMasuk').innerText=rupiah(masuk);
-  document.getElementById('totalKeluar').innerText=rupiah(keluar);
-  document.getElementById('totalLaba').innerText=rupiah(masuk-keluar);
-  document.getElementById('totalTrx').innerText=list.length;
-  document.getElementById('filterInfo').innerText=(filter==='SEMUA' ? 'Gabungan' : filter);
-  var html='';
-  cabangs.forEach(function(c){
-    if(currentUser.role==='ADMIN' && currentUser.cabang!==c) return;
-    if(filter!=='SEMUA' && filter!==c) return;
-    var m=0,k=0;
-    trx.filter(function(t){ return t.cabang===c; }).forEach(function(t){ if(t.jenis==='MASUK'){ m+=t.nominal; } else { k+=t.nominal; } });
-    var count=trx.filter(function(t){ return t.cabang===c; }).length;
-    html+='<div class="item"><div><b>'+c+'</b><small>'+count+' transaksi</small></div><div style="text-align:right"><b class="'+(m-k>=0?'green':'red')+'">'+rupiah(m-k)+'</b><small>Omzet '+rupiah(m)+'</small></div></div>';
-  });
-  document.getElementById('listCabang').innerHTML=html || '<p style="color:#94a3b8;font-size:13px">Belum ada data</p>';
-  var html2='';
-  list.slice(0,30).forEach(function(t){
-    html2+='<div class="item"><div><b>'+t.kategori+' - '+t.cabang+'</b><small>'+t.tgl+' • '+t.ket+'</small></div><b class="'+(t.jenis==='MASUK'?'green':'red')+'">'+(t.jenis==='MASUK'?'+':'-')+' '+rupiah(t.nominal)+'</b></div>';
-  });
-  document.getElementById('listTrx').innerHTML=html2 || '<p style="color:#94a3b8;font-size:13px">Belum ada transaksi</p>';
-  renderUsers();
-}
-
-function renderUsers(){
-  if(!currentUser || currentUser.role!=='OWNER') return;
-  var h='';
-  users.forEach(function(u){
-    var exp=isExpired(u);
-    var dl=daysLeft(u);
-    h+='<div class="item"><div><b>'+u.name+'</b><small>@'+u.user+' • '+u.role+' • '+(u.role==='OWNER'?'Semua Cabang':u.cabang)+' • Pass: '+u.pass+'</small><small>'+(exp?'<span style="color:#dc2626;font-weight:700">⛔ EXPIRED '+u.exp+'</span>':'Aktif sampai '+u.exp+' • Sisa '+dl+' hari')+'</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="small greenBtn" onclick="extendUser('+u.id+')">+30 Hari</button><button class="small secondary" onclick="editUser('+u.id+')">Edit</button><button class="small danger" onclick="deleteUser('+u.id+')">Hapus</button></div></div>';
-  });
-  document.getElementById('listUsers').innerHTML=h;
-  var cb='<b style="font-size:13px">Daftar Cabang:</b> ';
-  cabangs.forEach(function(c){ cb+='<span style="background:#f1f5f9;padding:4px 8px;border-radius:20px;font-size:12px;margin:2px;display:inline-block">'+c+' <a href="#" onclick="deleteCabang(\''+c+'\');return false" style="color:#dc2626;text-decoration:none">✕</a></span>'; });
-  document.getElementById('listCabangs').innerHTML=cb;
-}
-
-function saveUser(){
-  var name=document.getElementById('uName').value.trim();
-  var user=document.getElementById('uUser').value.trim().toLowerCase();
-  var pass=document.getElementById('uPass').value;
-  var role=document.getElementById('uRole').value;
-  var cabang=document.getElementById('uCabang').value;
-  var exp=document.getElementById('uExp').value;
-  if(!name || !user || !pass || !exp){ alert('Lengkapi semua!'); return; }
-  if(editUserId){
-    var u=users.find(function(x){ return x.id===editUserId; });
-    u.name=name; u.user=user; u.pass=pass; u.role=role; u.cabang=cabang; u.exp=exp;
-  } else {
-    if(users.find(function(x){ return x.user===user; })){ alert('Username sudah dipakai!'); return; }
-    users.push({id:Date.now(),name:name,user:user,pass:pass,role:role,cabang:cabang,exp:exp});
-  }
-  saveUsers(); closeModal('modalUser'); render();
-  alert('Akun disimpan!\nUsername: '+user+'\nPassword: '+pass+'\nAktif sampai: '+exp);
-  document.getElementById('uName').value=''; document.getElementById('uUser').value=''; document.getElementById('uPass').value=''; document.getElementById('uExp').value='';
-}
-function editUser(id){
-  var u=users.find(function(x){ return x.id===id; });
-  editUserId=id;
-  document.getElementById('uName').value=u.name;
-  document.getElementById('uUser').value=u.user;
-  document.getElementById('uPass').value=u.pass;
-  document.getElementById('uRole').value=u.role;
-  document.getElementById('uCabang').value=u.cabang;
-  document.getElementById('uExp').value=u.exp;
-  openModal('modalUser');
-}
-function deleteUser(id){ if(confirm('Hapus akun ini?')){ users=users.filter(function(x){ return x.id!==id; }); saveUsers(); render(); } }
-function extendUser(id){
-  var u=users.find(function(x){ return x.id===id; });
-  var d=new Date(u.exp); if(d < new Date()){ d=new Date(); }
-  d.setDate(d.getDate()+30); u.exp=d.toISOString().slice(0,10);
-  saveUsers(); render(); alert('Diperpanjang sampai '+u.exp);
-}
-function addCabang(){
-  var n=document.getElementById('newCabang').value.trim().toUpperCase();
-  if(!n) return;
-  if(cabangs.includes(n)){ alert('Sudah ada!'); return; }
-  cabangs.push(n); saveCabangs(); buildCabangSelects(); render(); closeModal('modalCabang');
-  document.getElementById('newCabang').value='';
-}
-function deleteCabang(c){ if(confirm('Hapus cabang '+c+'?')){ cabangs=cabangs.filter(function(x){ return x!==c; }); saveCabangs(); buildCabangSelects(); render(); } }
-function changeMyPass(){
-  var np=document.getElementById('myNewPass').value;
-  if(!np){ alert('Isi password baru!'); return; }
-  currentUser.pass=np;
-  var u=users.find(function(x){ return x.id===currentUser.id; });
-  if(u){ u.pass=np; }
-  saveUsers();
-  sessionStorage.setItem('ck_session', JSON.stringify(currentUser));
-  document.getElementById('myNewPass').value='';
-  alert('Password berhasil diganti!');
-}
-function exportCSV(){
-  var csv='Tanggal,Cabang,Jenis,Kategori,Keterangan,Nominal\n';
-  trx.forEach(function(t){
-    csv+=t.tgl+','+t.cabang+','+t.jenis+','+t.kategori+',"'+t.ket+'",'+t.nominal+'\n';
-  });
-  var a=document.createElement('a');
-  a.href='data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download='laporan-cabangku.csv';
-  a.click();
-}
-function resetData(){ if(confirm('Hapus SEMUA transaksi?')){ trx=[]; saveTrx(); render(); } }
-
-document.getElementById('loginPass').addEventListener('keydown', function(e){ if(e.key==='Enter'){ doLogin(); } });
-if(currentUser){
-  if(isExpired(currentUser)){ sessionStorage.removeItem('ck_session'); }
-  else { showApp(); }
-}
-</script>
-</body>
-  </html>
+function logout(){location.reload();}
+</script></body></html>
